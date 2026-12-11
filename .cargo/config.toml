@@ -1,0 +1,4 @@
+# The storefront's checkout and admin handlers nest deeply enough to overflow the default 2 MB
+# stack of a test thread in debug builds.
+[env]
+RUST_MIN_STACK = "16777216"

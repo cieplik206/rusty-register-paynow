@@ -1,0 +1,39 @@
+{
+  "paynow": { "title": "Paynow", "description": "BLIK, karta lub przelew na stronie płatności Paynow." },
+  "paynow_blik": { "title": "BLIK", "description": "Wpisz 6-cyfrowy kod z aplikacji bankowej." },
+  "paynow_card": { "title": "Karta", "description": "Zapłać kartą w bezpiecznym formularzu Paynow." },
+  "paynow_transfer": { "title": "Przelew bankowy", "description": "Wybierz bank i zapłać przez Paynow." },
+  "payment": {
+    "description": "Zamówienie :order",
+    "title": "Płatność za zamówienie :order",
+    "amount": "Do zapłaty",
+    "pay": "Zapłać",
+    "pay-again": "Spróbuj ponownie",
+    "go-to-paynow": "Przejdź do Paynow",
+    "blik-code": "Kod BLIK",
+    "blik-hint": "Wygeneruj kod w aplikacji bankowej i wpisz jego 6 cyfr.",
+    "choose-bank": "Wybierz bank",
+    "card-hint": "Dane karty podasz w formularzu Paynow, nie w sklepie.",
+    "redirect-hint": "Sposób płatności wybierzesz na stronie płatności Paynow.",
+    "notices": "Informacje o przetwarzaniu danych osobowych",
+    "back-to-cart": "Wróć do koszyka"
+  },
+  "wait": {
+    "title": "Czekamy na płatność",
+    "blik": "Potwierdź płatność w aplikacji bankowej. Strona odświeża się sama; możesz ją też zamknąć, zamówienie zostanie opłacone, gdy bank potwierdzi płatność.",
+    "redirect": "Paynow jeszcze nie potwierdził płatności. Strona odświeża się sama.",
+    "check": "Sprawdź płatność"
+  },
+  "message": {
+    "code-refused": "Kod BLIK nie został przyjęty. Wygeneruj nowy kod i spróbuj ponownie.",
+    "unknown": "Nie udało się potwierdzić, że Paynow przyjął płatność. Spróbuj ponownie; nie zapłacisz dwa razy.",
+    "failed": "Płatność nie powiodła się. Możesz spróbować ponownie.",
+    "unavailable": "Ta metoda płatności jest teraz niedostępna. Spróbuj później lub skontaktuj się ze sklepem.",
+    "not-paid": "Płatność nie jest jeszcze potwierdzona."
+  },
+  "comment": {
+    "paid": "Opłacone przez Paynow, płatność :payment.",
+    "canceled-paid": "Paynow potwierdził płatność :payment anulowanego zamówienia; zwróć ją w panelu Paynow.",
+    "second-payment": "Paynow potwierdził kolejną płatność :payment opłaconego już zamówienia; zwróć ją w panelu Paynow."
+  }
+}

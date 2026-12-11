@@ -1,0 +1,28 @@
+# A storefront with nothing but the core and this plugin, to check that the plugin installs,
+# migrates and takes a payment outside its own repository. `tools/install-check.sh` copies it to an
+# empty directory and points `rusty-register-paynow` at the plugin under test.
+[package]
+name = "paynow-host"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[lib]
+name = "host"
+path = "src/lib.rs"
+
+[[bin]]
+name = "paynow-host"
+path = "src/main.rs"
+
+[dependencies]
+laravel-rust = { version = "0.3", features = ["database-postgres"] }
+rusty-register = { version = "0.1.0", git = "https://github.com/cieplik206/rusty-register.git", branch = "main" }
+rusty-register-paynow = { path = ".." }
+
+[dev-dependencies]
+serde_json = "1"
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt", "rt-multi-thread", "sync", "time"] }
+
+[workspace]

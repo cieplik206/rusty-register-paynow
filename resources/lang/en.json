@@ -1,0 +1,39 @@
+{
+  "paynow": { "title": "Paynow", "description": "BLIK, card or bank transfer on the Paynow payment page." },
+  "paynow_blik": { "title": "BLIK", "description": "Type the 6-digit code from your banking app." },
+  "paynow_card": { "title": "Card", "description": "Pay by card on the secure Paynow form." },
+  "paynow_transfer": { "title": "Bank transfer", "description": "Choose your bank and pay with Paynow." },
+  "payment": {
+    "description": "Order :order",
+    "title": "Payment for order :order",
+    "amount": "Amount to pay",
+    "pay": "Pay",
+    "pay-again": "Try again",
+    "go-to-paynow": "Go to Paynow",
+    "blik-code": "BLIK code",
+    "blik-hint": "Generate a code in your banking app and type its 6 digits.",
+    "choose-bank": "Choose your bank",
+    "card-hint": "You will type your card details on the Paynow form, not in this shop.",
+    "redirect-hint": "You will choose how to pay on the Paynow payment page.",
+    "notices": "Information on the processing of personal data",
+    "back-to-cart": "Back to the cart"
+  },
+  "wait": {
+    "title": "Waiting for your payment",
+    "blik": "Confirm the payment in your banking app. This page refreshes by itself; you may also close it, the order will be paid when the bank confirms.",
+    "redirect": "Paynow has not confirmed the payment yet. This page refreshes by itself.",
+    "check": "Check the payment"
+  },
+  "message": {
+    "code-refused": "The BLIK code was not accepted. Generate a new code and try again.",
+    "unknown": "We could not confirm that Paynow received the payment. Try again; you will not be charged twice.",
+    "failed": "The payment did not go through. You may try again.",
+    "unavailable": "This payment method is not available right now. Try again later or contact the shop.",
+    "not-paid": "The payment is not confirmed yet."
+  },
+  "comment": {
+    "paid": "Paid with Paynow, payment :payment.",
+    "canceled-paid": "Paynow confirmed payment :payment of a canceled order; refund it in the Paynow panel.",
+    "second-payment": "Paynow confirmed another payment :payment of an order already paid; refund it in the Paynow panel."
+  }
+}

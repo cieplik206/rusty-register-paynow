@@ -1,0 +1,8 @@
+/target
+/host/target
+/host/Cargo.lock
+/host/.env
+/host/resources
+/host/public
+/host/storage
+.env

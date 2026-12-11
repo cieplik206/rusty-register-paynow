@@ -1,0 +1,60 @@
+{% call(slot_name) component("shop::layouts", {"has-feature": false}, slots=["title"]) %}{% if slot_name == "title" %}{{ title }}{% else %}
+<div class="container px-15 max-lg:px-8 max-md:px-4">
+    <div class="paynow mx-auto my-10 max-w-xl rounded-xl border border-zinc-200 p-8 max-md:p-5" data-paynow-method="{{ method }}">
+        <h1 class="text-2xl font-medium">{{ title }}</h1>
+        <p class="mt-4 text-zinc-500">{{ lang["payment.amount"] }}: <strong class="text-black" data-paynow-amount>{{ amount }}</strong></p>
+
+        {% if message %}
+        <p class="mt-4 rounded-lg bg-amber-50 p-3 text-amber-800" role="alert" data-paynow-message>{{ message }}</p>
+        {% endif %}
+
+        {% if not available %}
+        <p class="mt-6" data-paynow-unavailable>{{ lang["message.unavailable"] }}</p>
+        <a class="mt-6 inline-block underline" href="{{ cart_url }}">{{ lang["payment.back-to-cart"] }}</a>
+        {% else %}
+        <form class="mt-6 grid gap-5" method="POST" action="{{ action }}" autocomplete="off">
+            {{ csrf_field() }}
+            <input type="hidden" name="attempt" value="{{ attempt }}">
+
+            {% if method == "paynow_blik" %}
+            <input type="hidden" name="method_id" value="{{ choices[0].id }}">
+            <label class="grid gap-2">
+                <span class="font-medium">{{ lang["payment.blik-code"] }}</span>
+                <input class="rounded-lg border border-zinc-300 px-4 py-3 text-2xl tracking-[0.5em]" name="blik_code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code" data-paynow-blik-code>
+                <span class="text-sm text-zinc-500">{{ lang["payment.blik-hint"] }}</span>
+            </label>
+            {% elif method == "paynow_transfer" %}
+            <fieldset class="grid gap-2">
+                <legend class="mb-2 font-medium">{{ lang["payment.choose-bank"] }}</legend>
+                <div class="grid grid-cols-3 gap-3 max-md:grid-cols-2">
+                {% for choice in choices %}
+                <label class="flex cursor-pointer flex-col items-center gap-2 rounded-lg border border-zinc-200 p-3 text-center text-sm has-[:checked]:border-navyBlue" data-paynow-bank="{{ choice.id }}">
+                    <input type="radio" name="method_id" value="{{ choice.id }}" required class="sr-only">
+                    {% if choice.image %}<img src="{{ choice.image }}" alt="" class="h-8" loading="lazy">{% endif %}
+                    <span>{{ choice.name }}</span>
+                </label>
+                {% endfor %}
+                </div>
+            </fieldset>
+            {% elif method == "paynow_card" %}
+            <input type="hidden" name="method_id" value="{{ choices[0].id }}">
+            <p class="text-zinc-500">{{ lang["payment.card-hint"] }}</p>
+            {% else %}
+            <p class="text-zinc-500">{{ lang["payment.redirect-hint"] }}</p>
+            {% endif %}
+
+            {% if notices %}
+            <details class="text-xs text-zinc-500" open data-paynow-notices>
+                <summary class="cursor-pointer">{{ lang["payment.notices"] }}</summary>
+                {% for notice in notices %}
+                <div class="mt-2"><strong>{{ notice.title }}</strong><div>{{ notice.content | safe }}</div></div>
+                {% endfor %}
+            </details>
+            {% endif %}
+
+            <button type="submit" class="primary-button w-max px-11 py-3">{% if method == "paynow" or method == "paynow_card" or method == "paynow_transfer" %}{{ lang["payment.go-to-paynow"] }}{% else %}{{ lang["payment.pay"] }}{% endif %}</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+{% endif %}{% endcall %}

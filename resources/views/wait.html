@@ -1,0 +1,14 @@
+{% call(slot_name) component("shop::layouts", {"has-feature": false}, slots=["title"]) %}{% if slot_name == "title" %}{{ lang["wait.title"] }}{% else %}
+<meta http-equiv="refresh" content="4;url={{ check_url }}">
+<div class="container px-15 max-lg:px-8 max-md:px-4">
+    <div class="paynow mx-auto my-10 max-w-xl rounded-xl border border-zinc-200 p-8 text-center max-md:p-5" data-paynow-waiting>
+        <h1 class="text-2xl font-medium">{{ lang["wait.title"] }}</h1>
+        <p class="mt-4 text-zinc-500" data-paynow-amount>{{ amount }}</p>
+        <p class="mt-4">{{ text }}</p>
+        <div class="mt-6 flex flex-wrap justify-center gap-4">
+            <a class="primary-button px-8 py-3" href="{{ check_url }}">{{ lang["wait.check"] }}</a>
+            {% if redirect_url %}<a class="secondary-button px-8 py-3" href="{{ redirect_url }}">{{ lang["payment.go-to-paynow"] }}</a>{% endif %}
+        </div>
+    </div>
+</div>
+{% endif %}{% endcall %}
